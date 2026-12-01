@@ -1,0 +1,269 @@
+<mxfile host="Electron" agent="Antigravity" pages="3">
+  <diagram id="arch-cloud-overview" name="1. Arquitectura Cloud General">
+    <mxGraphModel dx="2438" dy="1450" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#ffffff;fontStyle=1;fontSize=16;arcSize=8;" value="BOT PERSONAL DE CONTROL DE GASTOS POR WHATSAPP — ARQUITECTURA SERVERLESS ($0 COP/MES)" vertex="1">
+          <mxGeometry height="55" width="1520" x="60" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_meta" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontStyle=1;fontSize=13;startSize=32;rounded=1;" value="CANAL DE MENSAJERÍA (META CLOUD API)" vertex="1">
+          <mxGeometry height="780" width="340" x="60" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="user_phone" parent="zone_meta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#14532d;fontSize=12;align=left;spacingLeft=12;" value="&amp;nbsp;Celular Personal (WhatsApp)&lt;br&gt;(Lista blanca ALLOWED_WA_PHONE)&lt;br&gt;&lt;br&gt;• Texto rápido (&quot;22k almuerzo&quot;)&lt;br&gt;• Foto de recibo / Nequi / Nu&lt;br&gt;• Menú interactivo (nuevo)&lt;br&gt;• Botones Editar / Medio / Borrar" vertex="1">
+          <mxGeometry height="150" width="270" x="35" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="meta_api" parent="zone_meta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#15803d;fontColor=#14532d;fontSize=12;align=left;spacingLeft=12;" value="WhatsApp Cloud API&lt;br&gt;(Graph API v21.0)&lt;br&gt;&lt;br&gt;• Número Test: +1 555-640-1694&lt;br&gt;• Firma X-Hub-Signature-256&lt;br&gt;• Envío de Listas (9 filas)&lt;br&gt;• Envío de Botones (3 acciones)&lt;br&gt;• Servidor temporal de Media" vertex="1">
+          <mxGeometry height="170" width="270" x="35" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_user_meta" edge="1" parent="zone_meta" source="user_phone" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803d;strokeWidth=2;startArrow=classic;endArrow=classic;" target="meta_api" value="Mensajes / Fotos / Clics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_vercel" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontStyle=1;fontSize=13;startSize=32;rounded=1;" value="BACKEND SERVERLESS — VERCEL (NODE.JS 22 + TYPESCRIPT)" vertex="1">
+          <mxGeometry height="780" width="660" x="450" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="webhook_sec" parent="zone_vercel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontColor=#1e3a8a;fontSize=12;align=left;spacingLeft=12;" value="🛡️ api/webhook.ts (Frontera de Seguridad)&#xa;• bodyParser: false (Stream binario crudo)&#xa;• Verificación HMAC SHA-256 (timingSafeEqual)&#xa;• Whitelist estricta ALLOWED_WA_PHONE&#xa;• Control anti-duplicados por wamid" vertex="1">
+          <mxGeometry height="120" width="580" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="router_box" parent="zone_vercel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bfdbfe;strokeColor=#1d4ed8;fontColor=#1e3a8a;fontStyle=1;fontSize=12;" value="&amp;nbsp;src/flows/router.ts (Enrutador Conversacional)&lt;br&gt;Despacha por tipo de evento (texto, imagen, botón, lista) y estado activo" vertex="1">
+          <mxGeometry height="65" width="580" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_quick" parent="zone_vercel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontSize=12;" value="&amp;nbsp;quick-entry.flow.ts&lt;br&gt;Registro rápido híbrido&lt;br&gt;(Texto libre o Foto)" vertex="1">
+          <mxGeometry height="90" width="180" x="40" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_guided" parent="zone_vercel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontSize=12;" value="guided-entry.flow.ts&lt;br&gt;Menú guiado sin IA&lt;br&gt;+ Override corte (&#39;iniciar mes&#39;)" vertex="1">
+          <mxGeometry height="90" width="180" x="240" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="flow_edit" parent="zone_vercel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontSize=12;" value="&amp;nbsp;edit-delete.flow.ts&lt;br&gt;Edición, Medio Pago,&lt;br&gt;Borrado, &#39;ultimos&#39;, &#39;resumen&#39;" vertex="1">
+          <mxGeometry height="90" width="180" x="440" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="domain_box" parent="zone_vercel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontColor=#1e1b4b;fontSize=12;align=left;spacingLeft=12;" value="📐 Capa de Dominio Puro (src/domain/* &amp;amp; src/config/categories.ts)&lt;br&gt;• Regla Corte Día 28 inclusive en America/Bogota (incluye Dic 28 → Ene año siguiente)&lt;br&gt;• Parser COP (&#39;22k&#39;, &#39;22.5k&#39;, &#39;$22.000&#39;, &#39;22 mil&#39;)&lt;br&gt;• Semáforo Bolsillo Libre Nu:&amp;nbsp; &amp;lt;80% | 80-100% | &amp;gt;100%&lt;br&gt;• Separación Liquidez Nu Débito vs Tarjetas de Crédito (TC Bogotá / TC Nu)" vertex="1">
+          <mxGeometry height="125" width="580" x="40" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="services_box" parent="zone_vercel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontColor=#1e3a8a;fontStyle=1;fontSize=12;" value="Capa de Adaptadores (src/services/*)&lt;br&gt;WhatsAppService  |  GeminiService (+ Fallback Local)  |  SheetsService  |  DriveService" vertex="1">
+          <mxGeometry height="75" width="580" x="40" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="ev1" edge="1" parent="zone_vercel" source="webhook_sec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1d4ed8;strokeWidth=2;" target="router_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev2" edge="1" parent="zone_vercel" source="router_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;" target="flow_quick">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev3" edge="1" parent="zone_vercel" source="router_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;" target="flow_guided">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev4" edge="1" parent="zone_vercel" source="router_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;" target="flow_edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev5" edge="1" parent="zone_vercel" source="flow_guided" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4338ca;" target="domain_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ev6" edge="1" parent="zone_vercel" source="domain_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1d4ed8;strokeWidth=2;" target="services_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cross_meta_webhook" edge="1" parent="zone_vercel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#15803d;strokeWidth=2;endArrow=classic;" value="POST /api/webhook&#xa;(HTTPS + Firma HMAC)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-30" y="410" />
+              <mxPoint x="-30" y="205" />
+              <mxPoint x="330" y="205" />
+            </Array>
+            <mxPoint x="-85" y="410" as="sourcePoint" />
+            <mxPoint x="330" y="175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zone_google" parent="1" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;fontStyle=1;fontSize=13;startSize=32;rounded=1;" value="SERVICIOS GOOGLE &amp; IA (PERSISTENCIA Y EXTRACCIÓN)" vertex="1">
+          <mxGeometry height="780" width="420" x="1160" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="gemini_node" parent="zone_google" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontSize=12;align=left;spacingLeft=12;" value="✨ Gemini 2.5 Flash API&#xa;• Extracción JSON validada con Zod&#xa;• Lectura multimodal de recibos&#xa;• Respaldo determinístico local si no hay créditos" vertex="1">
+          <mxGeometry height="125" width="350" x="35" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sheets_node" parent="zone_google" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontSize=12;align=left;spacingLeft=12;" value="&amp;nbsp;Google Sheets API v4&lt;br&gt;Archivo: Finanzas Personales&lt;br&gt;&lt;br&gt;• Dashboard + Gráficos en vivo&lt;br&gt;• Movimientos (Transacciones A..L)&lt;br&gt;• Presupuesto 2026/2027 (SUMIFS)&lt;br&gt;• _ConfigBot (Sesión + Idempotencia)" vertex="1">
+          <mxGeometry height="175" width="350" x="35" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="drive_node" parent="zone_google" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontSize=12;align=left;spacingLeft=12;" value="&amp;nbsp;Google Drive API v3 (OAuth2 Personal)&lt;br&gt;Carpeta: Control Gastos WhatsApp&lt;br&gt;&lt;br&gt;• Subcarpetas automáticas YYYY-MM/&lt;br&gt;• Nombre: G-202612-0001_categoria.jpg&lt;br&gt;• Usa cuota propia de Google Drive&lt;br&gt;• Limpieza automática al eliminar gasto" vertex="1">
+          <mxGeometry height="175" width="350" x="35" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="cross_services_meta" edge="1" parent="1" source="services_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563eb;strokeWidth=2;endArrow=classic;" target="meta_api" value="Respuestas Interactivas&#xa;y Descarga Media">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="788" />
+              <mxPoint x="430" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cross_gemini" edge="1" parent="1" source="services_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ca8a04;strokeWidth=2;startArrow=classic;endArrow=classic;" target="gemini_node" value="Texto / Imagen">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1135" y="770" />
+              <mxPoint x="1135" y="248" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cross_sheets" edge="1" parent="1" source="services_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16a34a;strokeWidth=2;startArrow=classic;endArrow=classic;" target="sheets_node" value="CRUD + Saldos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1145" y="788" />
+              <mxPoint x="1145" y="455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cross_drive" edge="1" parent="1" source="services_box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ea580c;strokeWidth=2;startArrow=classic;endArrow=classic;" target="drive_node" value="Upload / Delete Foto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="whatsapp-state-flows" name="2. Flujos Conversacionales y Estados">
+    <mxGraphModel dx="1480" dy="840" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" value="FLUJO CONVERSACIONAL HÍBRIDO Y MÁQUINA DE ESTADOS (_ConfigBot)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="1520" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="in_msg" value="📩 Evento Entrante de WhatsApp&#xa;(Validado HMAC + Whitelist + WAMID único)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="620" y="120" width="380" height="65" as="geometry" />
+        </mxCell>
+        <!-- Branch A: Quick Entry -->
+        <mxCell id="b_quick" value="⚡ MODO RÁPIDO&#xa;Texto libre (&#39;22k almuerzo&#39;)&#xa;o Foto de recibo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="250" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="q_check" value="¿Tiene monto&#xa;válido?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef08a;strokeColor=#ca8a04;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="135" y="375" width="150" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="q_missing" value="Estado: awaiting_missing_amount&#xa;Guarda borrador + mediaId&#xa;Pregunta solo el valor en COP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="530" width="300" height="80" as="geometry" />
+        </mxCell>
+        <!-- Branch B: Guided Menu -->
+        <mxCell id="b_guided" value="📋 MODO GUIADO (&#39;nuevo&#39;)&#xa;Paso 1: guided_category&#xa;(Lista nativa 9 categorías)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4338ca;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="440" y="250" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="g_amount" value="Paso 2: guided_amount&#xa;Usuario ingresa monto COP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="440" y="380" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="g_details" value="Paso 3: guided_details&#xa;Texto, Foto o botón [⏭️ Sin detalle]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="440" y="485" width="260" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="g_pm" value="Paso 4: Medio de Pago (3 niveles)&#xa;1️⃣ Efectivo | 2️⃣ Tarjeta (Nu, Glim, Bogotá,&#xa;RappiCard, Lemon) → [💳 Crédito | 💵 Débito]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#4338ca;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="590" width="260" height="65" as="geometry" />
+        </mxCell>
+        <!-- Branch C: Edit / Delete / Ultimos -->
+        <mxCell id="b_actions" value="🛠️ GESTIÓN E HISTORIAL&#xa;Comandos &#39;ultimos&#39;, &#39;resumen&#39;&#xa;o Botones en tarjeta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce7f3;strokeColor=#db2777;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="250" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_edit" value="[✏️ Editar] (edit:ID)&#xa;Lista: Monto | Categoría |&#xa;Descripción/Foto | Periodo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf2f8;strokeColor=#db2777;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="380" width="280" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="act_pm" value="[💳 Medio Pago] (pm:ID)&#xa;Alterna en 1 toque Débito vs TC&#xa;y recalcula Bolsillo Libre" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf2f8;strokeColor=#db2777;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="490" width="280" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="act_del" value="[🗑️ Eliminar] (del:ID)&#xa;Marca ELIMINADO en Movimientos&#xa;+ Borra archivo en Google Drive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="600" width="280" height="75" as="geometry" />
+        </mxCell>
+        <!-- Branch D: Cutoff Override -->
+        <mxCell id="b_cutoff" value="⚙️ AJUSTES EN VIVO&#xa;• &#39;libre 450k&#39; (Saldo Libre Real)&#xa;• &#39;iniciar mes&#39; / &#39;corte auto&#39;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfeff;strokeColor=#0891b2;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="250" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c_apply" value="Guarda forced_period en _ConfigBot&#xa;(Ej. Viernes 26 Nov → activa 2026-12)&#xa;Se auto-limpia al llegar la fecha natural" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cffafe;strokeColor=#0891b2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="380" width="320" height="90" as="geometry" />
+        </mxCell>
+        <!-- Finalize Box -->
+        <mxCell id="save_card" value="✅ finalizeAndSaveExpense()&#xa;1. Calcula Periodo (Corte día 28 America/Bogota o forced_period)&#xa;2. Inserta fila en &#39;Movimientos&#39; (ID secuencial G-YYYYMM-0001)&#xa;3. Si hay foto → Sube a Drive (YYYY-MM/) y actualiza Foto_URL + Drive_File_ID&#xa;4. Consulta PeriodBudgetSnapshot y envía Tarjeta con Semáforo (🟢/🟡/🔴) + 3 Botones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;fontColor=#14532d;fontStyle=1;fontSize=12;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="120" y="750" width="980" height="130" as="geometry" />
+        </mxCell>
+        <!-- Edges -->
+        <mxCell id="f1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="in_msg" target="b_quick">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="in_msg" target="b_guided">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="in_msg" target="b_actions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="in_msg" target="b_cutoff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="b_quick" target="q_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="q_check" target="q_missing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" value="Sí" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#15803d;strokeWidth=2;" edge="1" parent="1" source="q_check" target="save_card">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="425" />
+              <mxPoint x="40" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f8" value="Responde monto" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#15803d;" edge="1" parent="1" source="q_missing" target="save_card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="b_guided" target="g_amount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="g_amount" target="g_details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="g_details" target="g_pm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#15803d;strokeWidth=2;" edge="1" parent="1" source="g_pm" target="save_card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="b_actions" target="act_edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="act_edit" target="act_pm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="act_pm" target="act_del">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="b_cutoff" target="c_apply">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="data-model-cutoff" name="3. Modelo de Datos y Corte Día 28">
+    <mxGraphModel dx="1480" dy="840" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t3" value="MODELO DE DATOS EN GOOGLE SHEETS Y REGLA CONTABLE DEL DÍA 28" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#ffffff;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="1520" height="55" as="geometry" />
+        </mxCell>
+        <!-- Timeline Cutoff Rule -->
+        <mxCell id="cutoff_box" value="🗓️ REGLA DEL CICLO SALARIAL (ZONA HORARIA: America/Bogota UTC-5)&#xa;&#xa;• Día 1 al Día 27 (23:59:59 COL)  ──►  Pertenece al MES ACTUAL  (Ej. 27 Nov 2026 → Periodo &#39;2026-11&#39;)&#xa;• Día 28 (00:00:00 COL) al fin de mes  ──►  Pertenece al MES SIGUIENTE  (Ej. 28 Nov 2026 → Periodo &#39;2026-12&#39;)&#xa;• Salto de Año (28 Dic 2026 al 31 Dic 2026)  ──►  Pertenece a ENERO DEL AÑO NUEVO  (Periodo &#39;2027-01&#39;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;fontSize=13;align=left;spacingLeft=20;" vertex="1" parent="1">
+          <mxGeometry x="60" y="115" width="1520" height="125" as="geometry" />
+        </mxCell>
+        <!-- Sheet 1: Movimientos -->
+        <mxCell id="sh_mov" value="📄 Pestaña: Movimientos (Tabla Transaccional)&#xa;────────────────────────────────────────&#xa;A: ID               (G-202612-0001)&#xa;B: Fecha_Hora_ISO   (2026-11-28T13:15:00-05:00)&#xa;C: Fecha_Real       (2026-11-28)&#xa;D: Periodo          (2026-12)&#xa;E: Tipo             (VARIABLE | HORMIGA)&#xa;F: Categoria        (9 categorías oficiales)&#xa;G: Monto            (Entero COP sin decimales)&#xa;H: Medio_Pago       (Nu Débito / Efectivo | TC Bogotá | TC Nu)&#xa;I: Descripcion      (Sanitizada contra fórmulas)&#xa;J: Foto_URL         (Enlace directo a Google Drive)&#xa;K: Drive_File_ID    (ID para borrado automático)&#xa;L: Estado           (ACTIVO | ELIMINADO)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#14532d;fontFamily=Courier New;fontSize=12;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="290" width="540" height="330" as="geometry" />
+        </mxCell>
+        <!-- Sheet 2: Presupuestos -->
+        <mxCell id="sh_pres" value="📊 Pestañas: Presupuesto 2026 &amp; Presupuesto 2027&#xa;────────────────────────────────────────&#xa;1. Matriz Base Planificada (Ingresos, Fijos, Suscripciones, Topes Variables)&#xa;2. BOLSILLO LIBRE INICIAL (Liquidez en Nu)&#xa;&#xa;3. Sección en Vivo conectada con SUMIFS:&#xa;   • Real Variables (filtra Periodo + Categoria + Nu Débito + ACTIVO)&#xa;   • Detalle Gastos Hormiga (Comida fuera, Transporte, Antojos, Otros)&#xa;   • BOLSILLO LIBRE REAL DISPONIBLE = Inicial - Hormiga (- Excesos Variables)&#xa;   • Acumulado Compras TC Bogotá &amp; TC Nu (informativo próxima cuota)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#ca8a04;fontColor=#713f12;fontSize=12;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="690" y="290" width="890" height="230" as="geometry" />
+        </mxCell>
+        <!-- Sheet 3: _ConfigBot -->
+        <mxCell id="sh_cfg" value="🔒 Pestaña Oculta: _ConfigBot (Estado Serverless sin DB Externa)&#xa;────────────────────────────────────────&#xa;• B2 (session): JSON de paso activo + borrador (TTL auto-expirable 30 min)&#xa;• B3 (forced_period): Override manual de corte de nómina (&#39;2026-12&#39; o vacío)&#xa;• B4 (processed_wamids): Ventana circular de últimos 80 IDs de WhatsApp" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9333ea;fontColor=#3b0764;fontSize=12;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="690" y="555" width="890" height="150" as="geometry" />
+        </mxCell>
+        <!-- Drive Folder -->
+        <mxCell id="sh_drive" value="🗂️ Google Drive: Control Gastos WhatsApp/&#xa;   ├── 2026-11/&#xa;   ├── 2026-12/G-202612-0001_comida-fuera-cafes.jpg&#xa;   └── 2027-01/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;fontColor=#7c2d12;fontFamily=Courier New;fontSize=12;align=left;spacingLeft=16;" vertex="1" parent="1">
+          <mxGeometry x="60" y="660" width="540" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dm1" value="Fórmulas SUMIFS&#xa;(Estado = ACTIVO)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="sh_mov" target="sh_pres">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dm2" value="Foto_URL &amp; Drive_File_ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ea580c;strokeWidth=2;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="sh_mov" target="sh_drive">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

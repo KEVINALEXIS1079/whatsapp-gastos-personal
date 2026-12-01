@@ -1,0 +1,37 @@
+{
+  "name": "whatsapp-gastos-personal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot personal de control de gastos por WhatsApp conectado a Google Sheets, Google Drive y Gemini Flash",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch scripts/dev-server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "auth:google": "tsx scripts/auth-google.ts",
+    "setup:sheet": "tsx scripts/setup-sheet.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "googleapis": "^190.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.21.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.25.0",
+    "vitest": "^5.1.2"
+  }
+}

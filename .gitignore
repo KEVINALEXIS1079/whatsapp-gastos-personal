@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+.playwright-mcp/
+.env
+.env.*
+!.env.example
+google-credentials.json
+*service-account*.json
+client_secret*.json
+*.bkp
+*.log
+
+.vercel
+.env*
